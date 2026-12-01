@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timothy Weidinger — Business Development & Product</title>
+<meta name="description" content="Business development and strategy operator, and founder of The Peripheral Initiative, an independent electronic music platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e14;
+    --panel: #141a24;
+    --panel-2: #1c2433;
+    --text: #e8edf2;
+    --muted: #7a8699;
+    --cyan: #3ee8ff;
+    --violet: #b06bff;
+    --magenta: #ff5fc9;
+    --azure: #4c8bff;
+    --teal: #28e6b8;
+    --gold: #ffd76a;
+    --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(62,232,255,0.3); }
+  a:hover { border-bottom-color: var(--cyan); }
+  a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
+
+  .shell { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 92px 0 56px; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 6px;
+  }
+  .hero .surname {
+    background: linear-gradient(96deg, var(--cyan), var(--violet) 42%, var(--magenta) 78%, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .spectrum {
+    height: 3px;
+    width: 100%;
+    margin: 26px 0 26px;
+    background: linear-gradient(90deg, var(--cyan), var(--azure) 20%, var(--violet) 45%, var(--magenta) 68%, var(--gold) 88%, var(--teal));
+    border-radius: 999px;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    line-height: 1.5;
+    max-width: 44ch;
+    color: var(--text);
+    margin: 0 0 26px;
+  }
+  .lede .dim { color: var(--muted); }
+  .contact {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0; border-top: 1px solid var(--panel-2); }
+  h2 {
+    font-size: clamp(1.4rem, 3.6vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    line-height: 1.15;
+  }
+  .sub { color: var(--muted); max-width: 58ch; margin: 0 0 30px; }
+  h3 { font-size: 1.08rem; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p { margin: 0 0 15px; max-width: 68ch; }
+
+  /* ---------- dual track ---------- */
+  .tracks { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .tracks { grid-template-columns: 1fr; } }
+  .track { background: var(--panel); border-radius: 16px; padding: 22px 22px 8px; }
+  .track-head {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .role { padding: 0 0 15px; margin-bottom: 15px; border-bottom: 1px solid var(--panel-2); }
+  .role:last-of-type { border-bottom: none; }
+  .role-when { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+  .role p { font-size: 0.9rem; color: var(--muted); margin: 8px 0 0; }
+
+  /* ---------- music feature ---------- */
+  .mission {
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 30px 28px;
+    margin-bottom: 26px;
+    border-left: 3px solid var(--violet);
+  }
+  .mission p { font-size: 1.04rem; line-height: 1.6; margin: 0; max-width: 62ch; }
+
+  .work { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .work { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border-radius: 16px; padding: 24px 24px 10px; }
+  .card p { font-size: 0.93rem; color: var(--muted); }
+  .card ul { margin: 0 0 15px; padding-left: 18px; }
+  .card li { font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+
+  .screens { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
+  .chip {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    color: var(--text);
+  }
+
+  .formula {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    line-height: 1.9;
+    background: var(--panel-2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 0 0 16px;
+    color: var(--cyan);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .pipeline { margin: 0 0 16px; padding: 0; list-style: none; }
+  .pipeline li {
+    display: flex; gap: 12px; align-items: baseline;
+    font-size: 0.88rem; color: var(--muted); margin-bottom: 9px;
+  }
+  .pipeline .tier {
+    font-family: var(--mono); font-size: 0.7rem; color: var(--gold);
+    flex-shrink: 0; width: 44px;
+  }
+
+  /* ---------- metrics ---------- */
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 28px; }
+  @media (max-width: 720px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+  .metric { background: var(--panel); border-radius: 14px; padding: 18px 16px; }
+  .metric-n {
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(1.25rem, 3.4vw, 1.6rem);
+    line-height: 1.1; margin-bottom: 5px;
+  }
+  .metric-l { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+
+  /* ---------- skills + education ---------- */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; gap: 30px; } }
+  .skillset { display: flex; flex-wrap: wrap; gap: 7px; }
+  .edu { margin-bottom: 20px; }
+  .edu-d { font-size: 0.95rem; font-weight: 600; }
+  .edu-m { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 52px 0 70px; border-top: 1px solid var(--panel-2); }
+  footer p { color: var(--muted); font-size: 0.92rem; }
+  .ft-links { display: flex; flex-wrap: wrap; gap: 10px 24px; font-family: var(--mono); font-size: 0.82rem; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<header class="shell hero">
+  <h1>Timothy <span class="surname">Weidinger</span></h1>
+  <div class="spectrum"></div>
+  <p class="lede">
+    Four years building pipeline, forecasting demand and owning client relationships.
+    <span class="dim">And one year building an independent electronic music platform from nothing, because the records I care about were never going to find an audience on their own.</span>
+  </p>
+  <div class="contact">
+    <span>Brooklyn, NY</span>
+    <span>timlw31@gmail.com</span>
+    <span>(925) 849-2840</span>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section>
+    <h2>Two tracks, same four years</h2>
+    <p class="sub">A commercial career and a music company, built in parallel rather than in sequence.</p>
+    <div class="tracks">
+
+      <div class="track">
+        <div class="track-head"><span class="dot" style="background: var(--azure);"></span>Caber Resource Group</div>
+
+        <div class="role">
+          <h3>Director of Client Solutions</h3>
+          <div class="role-when">2025 — present</div>
+          <p>Own the end-to-end lifecycle of the internal talent product used by the VP of Sales and recruiting team. Apply forecasting to client engagement trends so outreach adjusts before results slip. Supervise the Manager of Client Solutions.</p>
+        </div>
+
+        <div class="role">
+          <h3>Manager of Account Development</h3>
+          <div class="role-when">2024 — 2025</div>
+          <p>Mapped target companies into Salesforce, then assigned and managed the resulting accounts across the VP of Sales and recruiting team. Coordinated the executive meetings that established C-Suite support.</p>
+        </div>
+
+        <div class="role">
+          <h3>Sourcing Analyst</h3>
+          <div class="role-when">2022 — 2024</div>
+          <p>Researched and sourced 10,000+ new client contacts annually, working out which organisations in the ecosystem mattered and who inside them decided.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <div class="track-head"><span class="dot" style="background: var(--violet);"></span>The Peripheral Initiative</div>
+
+        <div class="role">
+          <h3>Founder &amp; Product Owner</h3>
+          <div class="role-when">2026 — present</div>
+          <p>Built a platform for listeners, independent artists and independent labels in electronic dance music, and took its first app from a blank page through full product specification — scoring model, anti-abuse controls, trust-and-safety framework and data architecture.</p>
+        </div>
+
+        <div class="role">
+          <h3>Graduate Capstone — Preble Street</h3>
+          <div class="role-when">Jul — Sep 2026</div>
+          <p>Eight weeks to build an integrated project plan and work breakdown structure for a nonprofit sponsor who would execute it without us. 130+ task resource-loaded schedule across three service tracks, 50+ page plan, 11-item risk register.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>The Peripheral Initiative</h2>
+    <p class="sub">An independent electronic music brand, and the reason most of this portfolio exists.</p>
+
+    <div class="mission">
+      <p>The goal is a community built entirely around electronic dance music — somewhere listeners, independent artists and independent labels can talk to each other, distribute work, and surface underground and new music that has not been fully explored.</p>
+    </div>
+
+    <div class="work">
+
+      <div class="card">
+        <h3>The platform</h3>
+        <p>A website serving three audiences with genuinely competing interests. A discussion forum for news and music. Dedicated artist and label pages for promoting releases, work and merchandise.</p>
+        <p>The design problem was holding the balance: build it wrong and the promotional side swallows the community side, and people stop talking to each other because every page has become an advertisement.</p>
+      </div>
+
+      <div class="card">
+        <h3>Dis-Go</h3>
+        <p>A cross-platform app that turns a record store visit into a scanned, scored collection. Seven interactive prototypes, built in HTML, CSS and JavaScript before any engineering spend, so every flow could be tested as a user rather than argued about on paper.</p>
+        <div class="screens">
+          <span class="chip">Map</span>
+          <span class="chip">Scan</span>
+          <span class="chip">Collection</span>
+          <span class="chip">Leaderboard</span>
+          <span class="chip">Onboarding</span>
+          <span class="chip">Store Chat</span>
+          <span class="chip">Moderator Queue</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Systems, not screens</h2>
+    <p class="sub">The specification underneath Dis-Go — the part that decides whether the product can be trusted.</p>
+
+    <div class="work">
+
+      <div class="card">
+        <h3>The scoring model</h3>
+        <p>A multi-variable model weighting format, pressing, exclusivity and region into one defensible number — then made legible to users who will never see the formula.</p>
+        <div class="formula">base × pressing × exclusivity × import</div>
+        <p>Vinyl scores higher than CD. A first pressing multiplies. A limited run multiplies again. An import multiplies once more. Scanning your own shelf at home earns a reduced rate, because the point is to get people into stores.</p>
+      </div>
+
+      <div class="card">
+        <h3>Data architecture</h3>
+        <p>The catalogue data belongs to someone else, so resolution runs cheapest and freest first, and the product survives losing any single source.</p>
+        <ul class="pipeline">
+          <li><span class="tier">Tier 1</span><span>Locally owned open-licence catalogue</span></li>
+          <li><span class="tier">Tier 2</span><span>Live API, for releases newer than the last dump</span></li>
+          <li><span class="tier">Tier 3</span><span>MusicBrainz as the resilience fallback</span></li>
+          <li><span class="tier">Tier 4</span><span>Manual entry, base points only</span></li>
+        </ul>
+        <p>Attribution, caching and freshness obligations documented per tier, with contingencies if access is ever revoked.</p>
+      </div>
+
+      <div class="card">
+        <h3>Anti-abuse and trust</h3>
+        <ul>
+          <li>Scan mode set by verified GPS, never user-selectable</li>
+          <li>Mock-location and impossible-travel detection</li>
+          <li>One-time points per unique release, one check-in per store per day</li>
+          <li>Live-photo requirement on store submissions, with a content-review step before anything goes public</li>
+          <li>Username reporting with a separate appeal path and moderator overturn-rate tracking</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Written down, including the gaps</h3>
+        <p>A 20+ item risk register pairing every identified failure mode with its mitigation, plus an explicit open-items list naming what still needs outside legal and engineering review.</p>
+        <p>An analysis nobody can stress-test is not worth much. The same instinct produced the AI-use governance section I authored for the Preble Street project plan.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>What the commercial work looks like</h2>
+    <p class="sub">Four years at Caber Resource Group, from the top of the funnel to owning the relationship.</p>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-n" style="color: var(--cyan);">10,000+</div>
+        <div class="metric-l">new contacts sourced and qualified per year</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n" style="color: var(--teal);">50+</div>
+        <div class="metric-l">placements the work contributed to</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n" style="color: var(--violet);">3</div>
+        <div class="metric-l">roles in four years, each a promotion</div>
+      </div>
+      <div class="metric">
+        <div class="metric-n" style="color: var(--gold);">130+</div>
+        <div class="metric-l">task resource-loaded schedule delivered to a live sponsor</div>
+      </div>
+    </div>
+
+    <p>The through-line is working inside a defined ecosystem: identifying which organisations matter, finding who decides inside them, earning the meeting, and then keeping the relationship once it exists. Forecasting is how I avoid finding out too late — engagement trends drive outreach changes before the numbers move, not after.</p>
+    <p>I am the liaison between clients and our internal sales and recruiting groups, which in practice means being the person responsible for making sure the right information reaches the right people while it is still useful.</p>
+  </section>
+
+  <section>
+    <h2>Tools and training</h2>
+    <div class="cols">
+      <div>
+        <h3>Working with</h3>
+        <div class="skillset" style="margin-top: 14px;">
+          <span class="chip">Salesforce</span>
+          <span class="chip">Excel</span>
+          <span class="chip">Tableau</span>
+          <span class="chip">RStudio</span>
+          <span class="chip">Microsoft Project</span>
+          <span class="chip">Claude</span>
+          <span class="chip">Gemini</span>
+          <span class="chip">HTML / CSS / JS</span>
+          <span class="chip">Google Workspace</span>
+          <span class="chip">Agile delivery</span>
+          <span class="chip">Risk management</span>
+          <span class="chip">Product design</span>
+        </div>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <div class="edu" style="margin-top: 14px;">
+          <div class="edu-d">M.S., Project Management</div>
+          <div class="edu-m">Concentration in Data Analytics<br>Northeastern University, Roux Institute</div>
+        </div>
+        <div class="edu">
+          <div class="edu-d">B.S., Neurobiology, Physiology &amp; Behavior</div>
+          <div class="edu-m">University of California, Davis<br>Varsity Men's Soccer — 2019 Big West Champion</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="shell">
+  <p>Open to business development, sales strategy and product roles — particularly in music and live entertainment.</p>
+  <div class="ft-links">
+    <a href="mailto:timlw31@gmail.com">timlw31@gmail.com</a>
+    <a href="https://www.linkedin.com/in/tim-weidinger-4613701b4/">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
